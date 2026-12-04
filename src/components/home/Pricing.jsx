@@ -104,9 +104,9 @@ const PricingCard = ({ title, price, description, features, popular, premium, de
                 {props.originalPrice && (
                     <Box sx={{ display: 'flex', alignItems: 'center', mb: 2, mt: -0.5 }}>
                         <Typography variant="h6" color="text.secondary" sx={{ textDecoration: 'line-through', mr: 1, lineHeight: 1 }}>
-                            {props.originalPrice}
+                            {isNaN(Number(props.originalPrice)) ? props.originalPrice : `NT$ ${Number(props.originalPrice).toLocaleString()}`}
                         </Typography>
-                        <Chip label="-20%" color="error" size="small" sx={{ fontWeight: 'bold', height: 20, fontSize: '0.75rem' }} />
+                        {Number(props.originalPrice) > Number(price) && (<Chip label={`-${Math.round((1 - Number(price) / Number(props.originalPrice)) * 100)}%`} color="error" size="small" sx={{ fontWeight: 'bold', height: 20, fontSize: '0.75rem' }} />)}
                     </Box>
                 )}
                 <Typography variant="body2" color="text.secondary" sx={{ mb: 3, minHeight: 40 }}>
