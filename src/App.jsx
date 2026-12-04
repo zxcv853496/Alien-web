@@ -8,6 +8,7 @@ import BlogList from './components/blog/BlogList';
 import BlogPost from './components/blog/BlogPost';
 import PricingPage from './components/pricing/PricingPage';
 import ContactPage from './components/contact/ContactPage';
+import WorksPage from './components/works/WorksPage';
 
 import FloatingCTA from './components/common/FloatingCTA';
 
@@ -123,6 +124,7 @@ function App() {
         <Route element={<MainLayout><Outlet /><FloatingCTA /></MainLayout>}>
           <Route path="/" element={<Home />} />
           <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/works" element={<WorksPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/articles" element={<BlogList />} />
           <Route path="/articles/:id" element={<BlogPost />} />

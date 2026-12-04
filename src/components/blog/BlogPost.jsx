@@ -134,6 +134,15 @@ const BlogPost = () => {
                 </Box>
             </Paper>
         ),
+        img: ({ alt, ...props }) => (
+            <Box
+                component="img"
+                alt={alt}
+                loading="lazy"
+                sx={{ display: 'block', width: '100%', height: 'auto', my: 3, borderRadius: 3, boxShadow: '0 10px 30px rgba(0,0,0,0.12)' }}
+                {...props}
+            />
+        ),
         li: ({ ...props }) => (
             <Box component="li" sx={{ mb: 1 }}>
                 <Typography variant="body1" component="span" sx={{ lineHeight: 1.8, fontSize: '1.1rem', color: 'text.secondary' }}>

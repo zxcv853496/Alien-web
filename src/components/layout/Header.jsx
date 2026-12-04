@@ -37,6 +37,7 @@ const Header = () => {
     const navItems = [
         { label: t('nav.home'), path: '/' },
         { label: t('nav.pricing'), path: '/pricing' },
+        { label: t('nav.works'), path: '/works' },
         { label: t('nav.articles'), path: '/articles' },
         { label: t('nav.contact'), path: '/contact' },
 
