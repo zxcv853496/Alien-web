@@ -1,6 +1,7 @@
 import React from 'react';
 import Hero from './Hero';
-import Services from './Services';
+import Audience from './Audience';
+import YuehaoPromo from './YuehaoPromo';
 import Process from './Process';
 import WhyChooseUs from './WhyChooseUs';
 import Pricing from './Pricing';
@@ -34,19 +35,21 @@ const Home = () => {
     return (
         <Box>
             <Helmet>
-                <title>Alien AntiGravity | 頂尖 AI 網頁設計與全端開發專家</title>
-                <meta name="description" content="Alien AntiGravity 結合人工智慧與極致美學的網頁設計團隊。提供高效能 React 網站開發、精準 SEO 優化與企業級系統解決方案，為您的品牌打造數位引力。" />
+                <title>Alien AI Studio | 網頁設計・一頁式銷售頁・預約系統</title>
+                <meta name="description" content="Alien AI Studio 幫個人工作者、小店和中小企業做網站：一頁式銷售頁、形象官網、預約系統與客製化平台。價格公開，最快 3 天上線。" />
                 <meta property="og:type" content="website" />
-                <meta property="og:title" content="Alien AntiGravity | AI Web Design &amp; Development" />
-                <meta property="og:description" content="Expert AI Web Design services in Taiwan. We build fast, responsive, and SEO-friendly websites." />
+                <meta property="og:title" content="Alien AI Studio | 網頁設計・一頁式銷售頁・預約系統" />
+                <meta property="og:description" content="價格公開，最快 3 天上線。幫個人工作者、小店和中小企業做會接生意的網站。" />
                 <meta property="og:url" content="https://www.xn--boqs94em30a.tw/" />
                 <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
             </Helmet>
             <Hero />
-            <Services />
-            <Process />
+            <Audience />
             <WhyChooseUs />
+            <YuehaoPromo />
             <Pricing />
+            <Process />
+            <Contact />
         </Box>
     );
 };

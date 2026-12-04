@@ -10,7 +10,7 @@ const Hero = () => {
             <PageHero
                 title={t('hero.title')}
                 subtitle={t('hero.subtitle')}
-                ctaText={t('cta.title').split('！')[0]}
+                ctaText={t('hero.cta')}
                 ctaLink="/contact"
             />
         </div>

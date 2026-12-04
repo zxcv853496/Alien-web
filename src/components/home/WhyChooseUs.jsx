@@ -23,8 +23,8 @@ const WhyChooseUs = () => {
                 </Box>
                 <Grid container spacing={4}>
                     {reasons.map((reason, index) => (
-                        <Grid item xs={12} sm={6} key={index}>
-                            <Paper elevation={0} sx={{ p: 3, display: 'flex', alignItems: 'flex-start', bgcolor: 'grey.50' }}>
+                        <Grid size={{ xs: 12, sm: 6 }} key={index}>
+                            <Paper elevation={0} sx={{ p: 3, height: '100%', display: 'flex', alignItems: 'flex-start', bgcolor: 'grey.50' }}>
                                 <CheckCircleIcon color="primary" sx={{ mr: 2, fontSize: 30 }} />
                                 <Box>
                                     <Typography variant="h6" gutterBottom fontWeight="bold">
