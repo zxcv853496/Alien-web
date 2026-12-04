@@ -35,7 +35,7 @@ const PricingPage = () => {
 
             <Container maxWidth="lg" sx={{ pb: 10 }}>
                 {/* Section Divider */}
-                <Box sx={{ textAlign: 'center', mb: 6, mt: -4, position: 'relative', zIndex: 2 }}>
+                <Box sx={{ textAlign: 'center', mb: 6, mt: 4, position: 'relative', zIndex: 2 }}>
                     <Typography variant="h4" fontWeight="800" gutterBottom>
                         Compare Plans Details
                     </Typography>

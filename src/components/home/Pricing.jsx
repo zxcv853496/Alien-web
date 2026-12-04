@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../../lib/supabaseClient';
-import { Box, Container, Typography, Card, CardContent, CardActions, Button, Grid, Chip, List, ListItem, ListItemIcon, ListItemText } from '@mui/material';
+import { Box, Container, Typography, Card, CardContent, CardActions, Button, Grid, Chip, Stack, List, ListItem, ListItemIcon, ListItemText } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
@@ -299,6 +299,60 @@ const Pricing = () => {
                                 >
                                     {t('pricing.contact')}
                                 </Button>
+                            </Box>
+                        </Card>
+                    </motion.div>
+                </Box>
+
+                {/* Monthly Maintenance Plan */}
+                <Box sx={{ maxWidth: 'md', mx: 'auto', mt: 4 }}>
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                    >
+                        <Card variant="outlined" sx={{
+                            p: 4,
+                            borderRadius: 4,
+                            borderColor: 'primary.light',
+                            display: 'flex',
+                            flexDirection: { xs: 'column', md: 'row' },
+                            gap: { xs: 3, md: 4 },
+                            alignItems: { md: 'center' },
+                        }}>
+                            <Box sx={{ flex: 1 }}>
+                                <Chip label={t('maintenance.badge')} color="primary" size="small" sx={{ mb: 1.5, fontWeight: 'bold' }} />
+                                <Typography variant="h5" fontWeight="bold" gutterBottom>
+                                    {t('maintenance.title')}
+                                </Typography>
+                                <Stack spacing={1} sx={{ mb: 2 }}>
+                                    {t('maintenance.features').split(',').map((f) => (
+                                        <Stack key={f} direction="row" spacing={1} alignItems="center">
+                                            <CheckCircleIcon color="primary" fontSize="small" />
+                                            <Typography variant="body1">{f}</Typography>
+                                        </Stack>
+                                    ))}
+                                </Stack>
+                                <Typography variant="body2" color="text.secondary">
+                                    {t('maintenance.note')}
+                                </Typography>
+                            </Box>
+                            <Box sx={{
+                                borderLeft: { md: '1px solid' },
+                                borderColor: { md: 'divider' },
+                                pl: { md: 4 },
+                                textAlign: { xs: 'left', md: 'center' },
+                                minWidth: { md: 220 },
+                            }}>
+                                <Typography variant="h4" fontWeight="800" color="primary.main">
+                                    {t('maintenance.price')}
+                                </Typography>
+                                <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                                    {t('maintenance.yearly')}
+                                </Typography>
+                                <Typography variant="body2" fontWeight="bold" color="error.main">
+                                    {t('maintenance.firstYear')}
+                                </Typography>
                             </Box>
                         </Card>
                     </motion.div>
