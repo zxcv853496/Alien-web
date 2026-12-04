@@ -222,7 +222,7 @@ const Pricing = () => {
 
                 <Grid container spacing={8} justifyContent="center">
                     {/* Series A Column - Single Card or List */}
-                    <Grid item xs={12} lg={4}>
+                    <Grid size={{ xs: 12, lg: 4 }}>
                         <Box sx={{ display: 'flex', justifyContent: 'center', mb: 3 }}>
                             <Typography variant="h6" color="primary" fontWeight="bold" sx={{ display: 'flex', alignItems: 'center' }}>
                                 <Box component="span" sx={{ width: 4, height: 24, bgcolor: 'primary.main', mr: 1, borderRadius: 1 }} />
@@ -231,7 +231,7 @@ const Pricing = () => {
                         </Box>
                         <Grid container spacing={3} justifyContent="center">
                             {seriesA.map((plan, index) => (
-                                <Grid item xs={12} key={plan.id || index}>
+                                <Grid size={{ xs: 12, md: 6, lg: 12 }} key={plan.id || index}>
                                     <PricingCard {...plan} contactLink={t('cta.button')} />
                                 </Grid>
                             ))}
@@ -239,7 +239,7 @@ const Pricing = () => {
                     </Grid>
 
                     {/* Series B Column - List */}
-                    <Grid item xs={12} lg={8}>
+                    <Grid size={{ xs: 12, lg: 8 }}>
                         <Box sx={{ display: 'flex', justifyContent: 'center', mb: 3 }}>
                             <Typography variant="h6" color="secondary" fontWeight="bold" sx={{ display: 'flex', alignItems: 'center' }}>
                                 <Box component="span" sx={{ width: 4, height: 24, bgcolor: 'secondary.main', mr: 1, borderRadius: 1 }} />
@@ -248,7 +248,7 @@ const Pricing = () => {
                         </Box>
                         <Grid container spacing={3} justifyContent="center">
                             {seriesB.map((plan, index) => (
-                                <Grid item xs={12} md={6} key={plan.id || index}>
+                                <Grid size={{ xs: 12, md: 6 }} key={plan.id || index}>
                                     <PricingCard {...plan} contactLink={t('cta.button')} />
                                 </Grid>
                             ))}
