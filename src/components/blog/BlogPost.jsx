@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Box, Container, Typography, Button, Paper, Divider, CircularProgress } from '@mui/material';
+import { Box, Container, Typography, Button, Paper, Divider } from '@mui/material';
 import { Helmet } from 'react-helmet-async';
 
-import { supabase } from '../../lib/supabaseClient';
+import { getArticle } from '../../data/articles';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import PageHero from '../layout/PageHero';
 import ReactMarkdown from 'react-markdown';
@@ -12,8 +12,7 @@ import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 
 const BlogPost = () => {
     const { id } = useParams();
-    const [article, setArticle] = useState(null);
-    const [loading, setLoading] = useState(true);
+    const article = getArticle(id);
 
     const { scrollYProgress } = useScroll();
     const scaleX = useSpring(scrollYProgress, {
@@ -22,40 +21,8 @@ const BlogPost = () => {
         restDelta: 0.001
     });
 
-    useEffect(() => {
-        const fetchArticle = async () => {
-            try {
-                const { data, error } = await supabase
-                    .from('articles')
-                    .select('*')
-                    .eq('id', id)
-                    .single();
-
-                if (error) throw error;
-
-                if (data) {
-                    setArticle(data);
-                }
-            } catch (err) {
-                console.error("DB Fetch error", err);
-                setArticle(null);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchArticle();
-    }, [id]);
 
 
-
-    if (loading) {
-        return (
-            <Box sx={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <CircularProgress />
-            </Box>
-        );
-    }
 
     if (!article) {
         return (

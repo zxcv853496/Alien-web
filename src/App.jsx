@@ -16,22 +16,13 @@ import FloatingCTA from './components/common/FloatingCTA';
 
 import { Toaster, toast } from 'react-hot-toast';
 
-import { AuthProvider } from './contexts/AuthContext';
-import Login from './components/auth/Login';
-import ProtectedRoute from './components/auth/ProtectedRoute';
-import Dashboard from './components/admin/Dashboard';
-import Messages from './components/admin/Messages';
-import ArticleList from './components/admin/articles/ArticleList';
-import ArticleEditor from './components/admin/articles/ArticleEditor';
-import TransparencySettings from './components/admin/transparency/TransparencySettings';
-import AdminLayout from './components/admin/AdminLayout';
 
 import ScrollProgress from './components/common/ScrollProgress';
 
 function App() {
   const { t } = useTranslation();
   return (
-    <AuthProvider>
+    <>
       <ScrollProgress />
       <Helmet>
         <title>{t('app.title')} | {t('hero.title')}</title>
@@ -128,24 +119,9 @@ function App() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/articles" element={<BlogList />} />
           <Route path="/articles/:id" element={<BlogPost />} />
-
-          <Route path="/login" element={<Login />} />
-        </Route>
-
-
-
-        {/* Protected Admin Routes with AdminLayout */}
-        <Route element={<ProtectedRoute />}>
-          <Route element={<AdminLayout />}>
-            <Route path="/admin" element={<Dashboard />} />
-            <Route path="/admin/messages" element={<Messages />} />
-            <Route path="/admin/articles" element={<ArticleList />} />
-            <Route path="/admin/articles/:id" element={<ArticleEditor />} />
-            <Route path="/admin/transparency" element={<TransparencySettings />} />
-          </Route>
         </Route>
       </Routes>
-    </AuthProvider>
+    </>
   );
 }
 

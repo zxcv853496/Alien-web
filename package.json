@@ -19,7 +19,6 @@
     "@emotion/styled": "^11.14.1",
     "@mui/icons-material": "^7.3.6",
     "@mui/material": "^7.3.6",
-    "@supabase/supabase-js": "^2.89.0",
     "framer-motion": "^12.23.26",
     "i18next": "^25.7.3",
     "react": "^19.2.0",

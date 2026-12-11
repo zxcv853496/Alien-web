@@ -1,12 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import { supabase } from '../../lib/supabaseClient';
+import React from 'react';
+import { plans } from '../../data/plans';
 import { Box, Container, Typography, Card, CardContent, CardActions, Button, Grid, Chip, Stack, List, ListItem, ListItemIcon, ListItemText } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import StarIcon from '@mui/icons-material/Star';
 import { motion } from 'framer-motion'; // eslint-disable-line no-unused-vars
-import LoadingState from '../common/LoadingState';
 
 
 
@@ -154,43 +153,15 @@ const PricingCard = ({ title, price, description, features, popular, premium, de
 const Pricing = () => {
     const { t } = useTranslation();
 
-    // State for products
-    const [products, setProducts] = useState([]);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        const fetchProducts = async () => {
-            try {
-                const { data, error } = await supabase
-                    .from('products')
-                    .select('*')
-                    .order('id', { ascending: true });
-
-                if (error) throw error;
-                setProducts(data || []);
-            } catch (error) {
-                console.error('Error loading products:', error);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchProducts();
-    }, []);
-
-    if (loading) {
-        return <LoadingState minHeight="600px" />;
-    }
-
-    // Process products for display
-    const processedPlans = products.map(p => ({
+    // Process plans for display
+    const processedPlans = plans.map(p => ({
         ...p,
         // Map DB fields to UI props
         title: p.name,
         price: p.price,
         originalPrice: p.original_price,
         description: p.description,
-        features: Array.isArray(p.features) ? p.features.map(f => f.text) : [],
+        features: p.features,
 
         // Map Recommendation Levels
         popular: p.recommendation_level === 1,

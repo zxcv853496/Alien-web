@@ -1,14 +1,13 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Box, Container, Typography, Grid, Card, CardContent, CardActionArea, Chip, Stack, CircularProgress } from '@mui/material';
 import PushPinIcon from '@mui/icons-material/PushPin';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess'; // Added Import
-import { supabase } from '../../lib/supabaseClient';
+import { articles } from '../../data/articles';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import PageHero from '../layout/PageHero';
-import LoadingState from '../common/LoadingState';
 
 // Sub-component for Article Card to handle individual state (like tag expansion)
 const ArticleCard = ({ article }) => {
@@ -98,38 +97,15 @@ const ArticleCard = ({ article }) => {
 export default function BlogList() {
     const { t } = useTranslation();
     // const navigate = useNavigate(); // Removed unused
-    const [articles, setArticles] = useState([]);
     const [selectedTags, setSelectedTags] = useState([]);
     const [tagsFilterExpanded, setTagsFilterExpanded] = useState(false);
     const TAG_FILTER_LIMIT = 12;
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        const fetchArticles = async () => {
-            try {
-                const { data, error } = await supabase
-                    .from('articles')
-                    .select('*')
-                    .order('is_sticky', { ascending: false })
-                    .order('date', { ascending: false });
-
-                if (error) throw error;
-                if (data) setArticles(data);
-            } catch (error) {
-                console.error('Error fetching articles:', error);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchArticles();
-    }, []);
 
     // Extract unique tags
     const allTags = useMemo(() => {
         const tags = new Set(articles.flatMap(article => article.tags || []));
         return ['All', ...Array.from(tags)];
-    }, [articles]);
+    }, []);
 
     // Toggle tag selection
     const handleTagClick = (tag) => {
@@ -161,14 +137,14 @@ export default function BlogList() {
         // Sort by sticky first, then date (Newest first)
         // Note: Articles are already fetched in this order, but filtering preserves order usually.
         // Re-sorting ensures consistency if modification happens.
-        return result.sort((a, b) => {
+        return [...result].sort((a, b) => {
             if (a.is_sticky !== b.is_sticky) {
                 // true (1) before false (0) -> descending
                 return (b.is_sticky ? 1 : 0) - (a.is_sticky ? 1 : 0);
             }
             return new Date(b.date) - new Date(a.date);
         });
-    }, [articles, selectedTags]);
+    }, [selectedTags]);
 
 
     return (
@@ -251,12 +227,7 @@ export default function BlogList() {
                 </Stack>
 
                 <Stack spacing={4}>
-                    {loading ? (
-                        <Box sx={{ width: '100%' }}>
-                            <LoadingState />
-                        </Box>
-                    ) : (
-                        <AnimatePresence>
+                    <AnimatePresence>
                             {filteredArticles.map((article) => (
                                 <Box key={article.id} sx={{ width: '100%' }}>
                                     <motion.div
@@ -271,8 +242,7 @@ export default function BlogList() {
                                 </Box>
                             ))}
                         </AnimatePresence>
-                    )}
-                    {!loading && filteredArticles.length === 0 && (
+                    {filteredArticles.length === 0 && (
                         <Typography textAlign="center" color="text.secondary">
                             沒有找到相關文章
                         </Typography>

@@ -6,19 +6,6 @@ import { HelmetProvider } from 'react-helmet-async';
 import { ThemeProvider } from '@mui/material/styles';
 import theme from './theme';
 
-// Mock Supabase
-vi.mock('./lib/supabaseClient', () => ({
-  supabase: {
-    auth: {
-      getSession: vi.fn().mockResolvedValue({ data: { session: null }, error: null }),
-      onAuthStateChange: vi.fn().mockReturnValue({ data: { subscription: { unsubscribe: vi.fn() } } }),
-    },
-    from: vi.fn(() => ({
-      select: vi.fn().mockResolvedValue({ data: [], error: null }),
-    })),
-  },
-}));
-
 // Mock i18next
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -36,7 +23,7 @@ window.scrollTo = vi.fn();
 describe('App Smoke Test', () => {
   it('renders without crashing', () => {
     // This test ensures the app component tree can mount successfully
-    // It verifies that providers (Auth, Theme, Router) are working together
+    // It verifies that providers (Theme, Router) are working together
     const { container } = render(
       <HelmetProvider>
         <MemoryRouter>

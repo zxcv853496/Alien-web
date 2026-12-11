@@ -3,7 +3,7 @@ import { Box, Container, Typography, Button, TextField, Paper, CircularProgress 
 import SendIcon from '@mui/icons-material/Send';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion'; // eslint-disable-line no-unused-vars
-import { supabase } from '../../lib/supabaseClient';
+import { WEB3FORMS_ACCESS_KEY } from '../../data/site';
 import toast from 'react-hot-toast';
 
 const Contact = () => {
@@ -14,6 +14,7 @@ const Contact = () => {
         message: ''
     });
     const [sending, setSending] = React.useState(false);
+    const [botcheck, setBotcheck] = React.useState(false);
     const [touched, setTouched] = React.useState({ email: false });
 
     const isValidEmail = (email) => {
@@ -43,17 +44,24 @@ const Contact = () => {
         setSending(true);
 
         try {
-            const { error } = await supabase
-                .from('messages')
-                .insert([
-                    {
-                        name: formData.name,
-                        email: formData.email,
-                        content: formData.message
-                    }
-                ]);
+            // Hidden checkbox: real visitors never tick it, spam bots often do.
+            if (botcheck) return;
 
-            if (error) throw error;
+            const response = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({
+                    access_key: WEB3FORMS_ACCESS_KEY,
+                    subject: `網站新留言：${formData.name}`,
+                    from_name: 'Alien AI Studio 網站',
+                    name: formData.name,
+                    email: formData.email,
+                    replyto: formData.email,
+                    message: formData.message,
+                }),
+            });
+            const result = await response.json();
+            if (!result.success) throw new Error(result.message || 'Web3Forms submit failed');
 
             toast.success((toastId) => (
                 <span onClick={() => toast.dismiss(toastId.id)} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -134,6 +142,16 @@ const Contact = () => {
                         </Typography>
 
                         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, mb: 4, textAlign: 'left', justifyContent: 'center' }}>
+                            <input
+                                type="checkbox"
+                                name="botcheck"
+                                tabIndex={-1}
+                                autoComplete="off"
+                                checked={botcheck}
+                                onChange={(e) => setBotcheck(e.target.checked)}
+                                style={{ display: 'none' }}
+                                aria-hidden="true"
+                            />
                             <Box sx={{ width: { xs: '100%', sm: 'calc(50% - 12px)' } }}>
                                 <Typography variant="subtitle2" sx={{ mb: 1, ml: 1, fontWeight: 'bold' }}>
                                     {t('contact.name.label')}
