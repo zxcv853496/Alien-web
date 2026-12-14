@@ -1,7 +1,7 @@
 import React from 'react';
 import Hero from './Hero';
 import Audience from './Audience';
-import YuehaoPromo from './YuehaoPromo';
+import ProductCarousel from './ProductCarousel';
 import Process from './Process';
 import WhyChooseUs from './WhyChooseUs';
 import Pricing from './Pricing';
@@ -46,7 +46,7 @@ const Home = () => {
             <Hero />
             <Audience />
             <WhyChooseUs />
-            <YuehaoPromo />
+            <ProductCarousel />
             <Pricing />
             <Process />
             <Contact />
