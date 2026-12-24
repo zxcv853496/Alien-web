@@ -5,6 +5,8 @@ import TranslateIcon from '@mui/icons-material/Translate';
 import { useTranslation } from 'react-i18next';
 
 import { useNavigate, useLocation } from 'react-router-dom';
+import logoOnLight from '../../assets/logo-on-light.svg';
+import logoOnDark from '../../assets/logo-on-dark.svg';
 
 const Header = () => {
     const { t, i18n } = useTranslation();
@@ -50,13 +52,11 @@ const Header = () => {
             {/* Drawer Header */}
             <Box sx={{
                 py: 4,
-                background: 'linear-gradient(135deg, #1565c0 0%, #42a5f5 100%)',
+                bgcolor: '#1d1238', // Logo 品牌深紫，螢光綠在藍色漸層上對比不足
                 color: 'white'
             }}>
-                <Typography variant="h5" sx={{ fontWeight: 'bold' }}>
-                    Alien's
-                </Typography>
-                <Typography variant="subtitle2" sx={{ opacity: 0.8 }}>
+                <Box component="img" src={logoOnDark} alt={t('nav.title')} sx={{ display: 'block', width: 168, mx: 'auto' }} />
+                <Typography variant="subtitle2" sx={{ opacity: 0.8, mt: 1 }}>
                     {t('drawer.subtitle')}
                 </Typography>
             </Box>
@@ -131,15 +131,16 @@ const Header = () => {
                 )}
 
                 {/* Logo */}
-                <Typography
-                    variant="h6"
-                    noWrap
-                    component="div"
-                    sx={{ flexGrow: { xs: 1, md: 0 }, mr: 2, display: 'flex', fontWeight: 'bold', color: 'primary.main', cursor: 'pointer' }}
-                    onClick={() => handleNavigation('/')}
-                >
-                    {t('nav.title')}
-                </Typography>
+                <Box sx={{ flexGrow: { xs: 1, md: 0 }, mr: 2, display: 'flex' }}>
+                    <Box
+                        component="button"
+                        type="button"
+                        onClick={() => handleNavigation('/')}
+                        sx={{ p: 0, border: 0, bgcolor: 'transparent', cursor: 'pointer', display: 'flex' }}
+                    >
+                        <Box component="img" src={logoOnLight} alt={t('nav.title')} sx={{ display: 'block', height: { xs: 38, md: 44 }, width: 'auto' }} />
+                    </Box>
+                </Box>
 
                 {/* Desktop Menu */}
                 <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' }, justifyContent: 'flex-end', mr: 2 }}>
