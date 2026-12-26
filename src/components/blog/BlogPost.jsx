@@ -101,15 +101,28 @@ const BlogPost = () => {
                 </Box>
             </Paper>
         ),
-        img: ({ alt, ...props }) => (
+        // 圖片語法的路徑是 .mp4 時改用播放器，封面圖放同資料夾的 <名稱>-poster.jpg
+        img: ({ alt, src, ...props }) => (src?.endsWith('.mp4') ? (
+            <Box
+                component="video"
+                aria-label={alt}
+                src={src}
+                poster={src.replace(/\.mp4$/, '-poster.jpg')}
+                controls
+                playsInline
+                preload="none"
+                sx={{ display: 'block', width: '100%', maxWidth: 360, height: 'auto', my: 3, mx: 'auto', borderRadius: 3, boxShadow: '0 10px 30px rgba(0,0,0,0.12)' }}
+            />
+        ) : (
             <Box
                 component="img"
                 alt={alt}
+                src={src}
                 loading="lazy"
                 sx={{ display: 'block', width: '100%', height: 'auto', my: 3, borderRadius: 3, boxShadow: '0 10px 30px rgba(0,0,0,0.12)' }}
                 {...props}
             />
-        ),
+        )),
         li: ({ ...props }) => (
             <Box component="li" sx={{ mb: 1 }}>
                 <Typography variant="body1" component="span" sx={{ lineHeight: 1.8, fontSize: '1.1rem', color: 'text.secondary' }}>

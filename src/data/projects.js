@@ -28,6 +28,18 @@ const projects = [
         tags: ['網頁遊戲', '遊戲導覽', '玩家留言'],
         image: '/works/tapplay.jpg',
     },
+    {
+        id: 'pickleball',
+        name: { 'zh-TW': '匹克衝衝', en: 'Pickleball Rush' },
+        url: 'https://pickleball.alienaistudio.tw/',
+        status: 'new',
+        description: {
+            'zh-TW': '免費、免下載的匹克球遊戲，手機單手就能玩。角色會自己跑位，你只要選球種、抓準時機出手；有巡迴賽、雙打和每日挑戰，也能傳連結找朋友線上對打。',
+            en: 'A free pickleball game that runs in your browser and plays with one hand. Your character moves on its own; you pick the shot and time the swing. Includes a tour, doubles, daily challenges, and online matches with friends by link.',
+        },
+        tags: ['網頁遊戲', '匹克球', '線上對戰'],
+        image: '/works/pickleball.jpg',
+    },
 ];
 
 export default projects;

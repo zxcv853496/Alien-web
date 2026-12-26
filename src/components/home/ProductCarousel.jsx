@@ -15,6 +15,7 @@ import projects from '../../data/projects';
 const products = [
     { id: 'yuehao', article: 'yuehao-booking-platform' },
     { id: 'tapplay', article: 'tapplay-web-game-portal' },
+    { id: 'pickleball', article: 'pickleball-web-game' },
 ]
     .map((item) => ({ ...projects.find((p) => p.id === item.id), ...item }))
     .filter((item) => item.url);
